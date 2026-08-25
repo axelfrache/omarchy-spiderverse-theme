@@ -1,0 +1,16 @@
+# Profil du thème — lu par omatheme, ignoré par Omarchy.
+# Sources : github.com/axelfrache/omarchy-spiderverse
+
+[wallpaper]
+default = "backgrounds/particle-glitch.jpg"
+
+[lock]
+# Couche présentationnelle uniquement. Service.qml (PAM + ext-session-lock-v1)
+# vient du clone frais d'omarchy.lock, jamais du thème.
+overlay = "lock"
+
+[launcher]
+command = "omarchy-spiderverse-launcher"
+bin = "launcher/bin/omarchy-spiderverse-launcher"
+quickshell = { source = "launcher/quickshell", name = "spiderverse-launcher" }
+autostart = true

@@ -44,3 +44,37 @@ A matching radial app launcher and lock screen live in a separate repo:
 `preview-unlock.png` above is an actual screenshot of that lock screen --
 install it too if you want your real lock screen to match; without it,
 locking just uses this theme's colors on Omarchy's stock lock screen.
+
+## Theme-bound launcher and lock screen (optional)
+
+The launcher and lock screen from
+[omarchy-spiderverse](https://github.com/axelfrache/omarchy-spiderverse) are
+installed once and stay installed: switch to another theme and you still get
+the Spiderverse lock screen and the radial launcher.
+
+This repo also ships them as a *theme payload*, so they follow the theme
+instead. Nothing changes for anyone who does not opt in — Omarchy ignores
+every file below.
+
+```
+lock/              LockView.qml, LockWeb.qml, LockTheme.js, SpidermanLogo.png
+launcher/          the Quickshell app and its helper script
+profile.toml       what binds them to this theme
+```
+
+Opting in takes [omatheme](https://github.com/jorisdev/omatheme):
+
+```bash
+omatheme install-hook                                   # once
+hl.unbind("SUPER + SPACE")                              # in ~/.config/hypr/bindings.lua
+o.bind("SUPER + SPACE", "Theme launcher", "omatheme launcher toggle")
+```
+
+From then on `omarchy theme set spiderverse` also installs the launcher and
+overlays the lock screen, and switching to any other theme puts Omarchy's own
+launcher and lock screen back.
+
+The lock overlay is presentational only. `Service.qml` — PAM,
+`ext-session-lock-v1`, retry and lockout handling — is never shipped here:
+omatheme reclones it from your own Omarchy install on every theme switch, so
+it always tracks upstream.
