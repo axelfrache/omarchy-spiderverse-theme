@@ -62,7 +62,7 @@ launcher/          the Quickshell app and its helper script
 profile.toml       what binds them to this theme
 ```
 
-Opting in takes [omatheme](https://github.com/jorisdev/omatheme):
+Opting in takes [omatheme](https://github.com/jorisvilardell/omatheme):
 
 ```bash
 omatheme install-hook                                   # once
@@ -73,6 +73,14 @@ o.bind("SUPER + SPACE", "Theme launcher", "omatheme launcher toggle")
 From then on `omarchy theme set spiderverse` also installs the launcher and
 overlays the lock screen, and switching to any other theme puts Omarchy's own
 launcher and lock screen back.
+
+Want the theme but not both pieces? Switch either off in
+`~/.config/omatheme/config.toml`:
+
+```toml
+[themes.spiderverse]
+launcher = false
+```
 
 The lock overlay is presentational only. `Service.qml` — PAM,
 `ext-session-lock-v1`, retry and lockout handling — is never shipped here:
